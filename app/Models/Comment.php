@@ -18,6 +18,11 @@ class Comment extends Model
         'author_id',
     ];
 
+    protected $casts = [
+        'created_at' => 'datetime',
+        'updated_at' => 'datetime',
+    ];
+
     /**
      * Get the task that this comment belongs to.
      */

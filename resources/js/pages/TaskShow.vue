@@ -140,7 +140,7 @@
             <li v-for="comment in comments" :key="comment.id" class="rounded-lg border border-gray-100 bg-gray-50 p-4">
               <div class="flex items-center justify-between gap-3">
                 <p class="text-sm font-medium text-gray-700">{{ comment.author?.name || 'Unknown user' }}</p>
-                <p class="text-xs text-gray-400">{{ formatDate(comment.created_at) }}</p>
+                <p class="text-xs text-gray-400">{{ formatDateTime(comment.created_at) }}</p>
               </div>
               <p class="mt-2 text-sm text-gray-700 whitespace-pre-wrap">{{ comment.content }}</p>
             </li>
@@ -268,6 +268,17 @@ const priorityClass = (priority) => {
 const formatDate = (dateStr) => {
   if (!dateStr) return '';
   return new Date(dateStr).toLocaleDateString(undefined, { year: 'numeric', month: 'short', day: 'numeric' });
+};
+
+const formatDateTime = (dateStr) => {
+  if (!dateStr) return '';
+  return new Date(dateStr).toLocaleString(undefined, {
+    year: 'numeric',
+    month: 'short',
+    day: 'numeric',
+    hour: '2-digit',
+    minute: '2-digit',
+  });
 };
 
 onMounted(async () => {

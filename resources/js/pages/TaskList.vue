@@ -6,6 +6,40 @@
         <h1 class="text-2xl font-bold text-gray-900">Tasks</h1>
         <p class="mt-1 text-sm text-gray-500">Manage and track all your tasks.</p>
       </div>
+
+<!-- Filtering -->
+      <div class="mt-4 sm:mt-0 flex flex-col gap-2 sm:items-end">
+        <!-- Search -->
+        <div class="relative w-full sm:w-64">
+          <div class="pointer-events-none absolute inset-y-0 left-0 flex items-center pl-3">
+            <svg class="h-4 w-4 text-gray-400" xmlns="http://www.w3.org/2000/svg" fill="none" viewBox="0 0 24 24" stroke-width="2" stroke="currentColor">
+              <path stroke-linecap="round" stroke-linejoin="round" d="m21 21-4.35-4.35M17 11A6 6 0 1 1 5 11a6 6 0 0 1 12 0Z" />
+            </svg>
+          </div>
+          <input
+            type="text"
+            placeholder="Search tasks…"
+            class="block w-full rounded-md border border-gray-300 py-2 pl-9 pr-3 text-sm text-gray-900 placeholder-gray-400 shadow-sm focus:border-primary-500 focus:outline-none focus:ring-1 focus:ring-primary-500"
+          />
+        </div>
+
+        <!-- Status tabs -->
+        <div class="flex w-full sm:w-64 rounded-md border border-gray-200 bg-gray-50 p-0.5 text-xs">
+          <button class="flex-1 rounded px-2 py-1.5 font-medium transition-colors focus:outline-none bg-white text-primary-700 shadow-sm">
+            All
+          </button>
+          <button class="flex-1 rounded px-2 py-1.5 font-medium transition-colors focus:outline-none text-gray-500 hover:text-gray-700">
+            To Do
+          </button>
+          <button class="flex-1 rounded px-2 py-1.5 font-medium transition-colors focus:outline-none text-gray-500 hover:text-gray-700">
+            In Progress
+          </button>
+          <button class="flex-1 rounded px-2 py-1.5 font-medium transition-colors focus:outline-none text-gray-500 hover:text-gray-700">
+            Done
+          </button>
+        </div>
+      </div>
+
       <div class="mt-4 sm:mt-0">
         <router-link
           to="/tasks/create"

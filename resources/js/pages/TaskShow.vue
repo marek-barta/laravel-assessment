@@ -86,7 +86,43 @@
       <div class="mt-6 bg-white rounded-xl shadow-sm border border-dashed border-gray-300 p-6">
         <h2 class="text-lg font-semibold text-gray-800 mb-2">Comments</h2>
         <p class="text-gray-400 text-sm italic">
-          💬 Comments feature is not implemented yet — this is one of the assessment tasks for you to build!
+            <!-- Comment form -->
+            <div class="mt-6 bg-white rounded-xl shadow-sm border border-gray-200 p-6">
+                <h2 class="text-lg font-semibold text-gray-800 mb-4">Add Comment</h2>
+
+                <form class="space-y-4">
+                    <div>
+                        <label for="comment" class="block text-sm font-medium text-gray-700 mb-1">
+                            Your comment
+                        </label>
+                        <textarea
+                            id="comment"
+                            name="comment"
+                            rows="4"
+                            placeholder="Write your comment here..."
+                            class="block w-full rounded-md border border-gray-300 px-3 py-2 text-sm text-gray-900 placeholder-gray-400 shadow-sm focus:border-primary-500 focus:outline-none focus:ring-1 focus:ring-primary-500 resize-none"
+                        ></textarea>
+                        <p class="mt-1 text-xs text-gray-400">Be respectful and keep comments relevant to the task.</p>
+                    </div>
+
+                    <input type="hidden" name="task_id" :value="task.id" />
+
+                    <div class="flex items-center justify-end gap-3 pt-1">
+                        <button
+                            type="button"
+                            class="px-4 py-2 border border-gray-300 rounded-md shadow-sm text-sm font-medium text-gray-700 bg-white hover:bg-gray-50 transition-colors"
+                        >
+                            Cancel
+                        </button>
+                        <button
+                            type="submit"
+                            class="px-4 py-2 border border-transparent rounded-md shadow-sm text-sm font-medium text-white bg-primary-600 hover:bg-primary-700 focus:outline-none focus:ring-2 focus:ring-primary-500 focus:ring-offset-2 transition-colors"
+                        >
+                            Submit comment
+                        </button>
+                    </div>
+                </form>
+            </div>
         </p>
       </div>
     </div>

@@ -2,6 +2,7 @@
 
 namespace App\Http\Controllers\Api;
 
+use App\Enums\TaskStatusFilter;
 use App\Http\Controllers\Controller;
 use App\Models\Task;
 use Illuminate\Http\Request;
@@ -26,7 +27,7 @@ class TaskController extends Controller
         $validated = $request->validate([
             'name' => 'required|string|max:255',
             'description' => 'nullable|string',
-            'status' => 'required|in:todo,in_progress,done',
+            'status' => 'required|in:' . TaskStatusFilter::valuesAsComaSeparatedString(),
             'priority' => 'required|in:low,medium,high',
             'due_date' => 'nullable|date',
         ]);
@@ -60,7 +61,7 @@ class TaskController extends Controller
         $validated = $request->validate([
             'name' => 'sometimes|required|string|max:255',
             'description' => 'nullable|string',
-            'status' => 'sometimes|required|in:todo,in_progress,done',
+            'status' => 'sometimes|required|in:' . TaskStatusFilter::valuesAsComaSeparatedString(),
             'priority' => 'sometimes|required|in:low,medium,high',
             'due_date' => 'nullable|date',
         ]);

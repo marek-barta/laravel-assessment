@@ -1,5 +1,6 @@
 <?php
 
+use App\Http\Controllers\Api\TaskCommentsController;
 use App\Http\Controllers\Api\TaskFilteredController;
 use Illuminate\Http\Request;
 use Illuminate\Support\Facades\Route;
@@ -18,4 +19,5 @@ Route::middleware('auth:sanctum')->group(function () {
 
     Route::get('/tasks/filtered/{statusFilter}/{nameFilter?}', [TaskFilteredController::class, 'index']);
     Route::apiResource('tasks', TaskController::class);
+    Route::apiResource('comments', TaskCommentsController::class)->only(['index', 'store']);
 });

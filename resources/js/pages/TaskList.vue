@@ -7,7 +7,7 @@
         <p class="mt-1 text-sm text-gray-500">Manage and track all your tasks.</p>
       </div>
 
-<!-- Filtering -->
+      <!-- Filtering -->
       <div class="mt-4 sm:mt-0 flex flex-col gap-2 sm:items-end">
         <!-- Search -->
         <div class="relative w-full sm:w-64">
@@ -17,6 +17,8 @@
             </svg>
           </div>
           <input
+            v-model="nameFilter"
+            @input="fetchTasks"
             type="text"
             placeholder="Search tasks…"
             class="block w-full rounded-md border border-gray-300 py-2 pl-9 pr-3 text-sm text-gray-900 placeholder-gray-400 shadow-sm focus:border-primary-500 focus:outline-none focus:ring-1 focus:ring-primary-500"
@@ -25,16 +27,32 @@
 
         <!-- Status tabs -->
         <div class="flex w-full sm:w-64 rounded-md border border-gray-200 bg-gray-50 p-0.5 text-xs">
-          <button class="flex-1 rounded px-2 py-1.5 font-medium transition-colors focus:outline-none bg-white text-primary-700 shadow-sm">
+          <button
+            @click="setStatusFilter('all')"
+            :class="statusFilter === 'all' ? 'bg-white text-primary-700 shadow-sm' : 'text-gray-500 hover:text-gray-700'"
+            class="flex-1 rounded px-2 py-1.5 font-medium transition-colors focus:outline-none"
+          >
             All
           </button>
-          <button class="flex-1 rounded px-2 py-1.5 font-medium transition-colors focus:outline-none text-gray-500 hover:text-gray-700">
+          <button
+            @click="setStatusFilter('todo')"
+            :class="statusFilter === 'todo' ? 'bg-white text-primary-700 shadow-sm' : 'text-gray-500 hover:text-gray-700'"
+            class="flex-1 rounded px-2 py-1.5 font-medium transition-colors focus:outline-none"
+          >
             To Do
           </button>
-          <button class="flex-1 rounded px-2 py-1.5 font-medium transition-colors focus:outline-none text-gray-500 hover:text-gray-700">
+          <button
+            @click="setStatusFilter('in_progress')"
+            :class="statusFilter === 'in_progress' ? 'bg-white text-primary-700 shadow-sm' : 'text-gray-500 hover:text-gray-700'"
+            class="flex-1 rounded px-2 py-1.5 font-medium transition-colors focus:outline-none"
+          >
             In Progress
           </button>
-          <button class="flex-1 rounded px-2 py-1.5 font-medium transition-colors focus:outline-none text-gray-500 hover:text-gray-700">
+          <button
+            @click="setStatusFilter('done')"
+            :class="statusFilter === 'done' ? 'bg-white text-primary-700 shadow-sm' : 'text-gray-500 hover:text-gray-700'"
+            class="flex-1 rounded px-2 py-1.5 font-medium transition-colors focus:outline-none"
+          >
             Done
           </button>
         </div>
@@ -139,17 +157,46 @@ import api from '../composables/useApi.js';
 const router = useRouter();
 const tasks = ref([]);
 const loading = ref(true);
+const statusFilter = ref('all');
+const nameFilter = ref('');
+let requestSequence = 0;
+
+const buildFilteredEndpoint = () => {
+  const status = statusFilter.value;
+  const name = nameFilter.value.trim();
+
+  if (name === '') {
+    return `/tasks/filtered/${status}`;
+  }
+
+  return `/tasks/filtered/${status}/${encodeURIComponent(name)}`;
+};
 
 const fetchTasks = async () => {
+  const currentRequest = ++requestSequence;
   loading.value = true;
   try {
-    const response = await api.get('/tasks');
-    tasks.value = response.data;
+    const response = await api.get(buildFilteredEndpoint());
+
+    // Ignore stale responses when user types quickly and multiple requests overlap.
+    if (currentRequest === requestSequence) {
+      tasks.value = response.data;
+    }
   } catch (err) {
-    console.error('Failed to fetch tasks:', err);
+    if (currentRequest === requestSequence) {
+      console.error('Failed to fetch tasks:', err);
+    }
   } finally {
-    loading.value = false;
+    if (currentRequest === requestSequence) {
+      loading.value = false;
+    }
   }
+};
+
+const setStatusFilter = async (status) => {
+  if (statusFilter.value === status) return;
+  statusFilter.value = status;
+  await fetchTasks();
 };
 
 const deleteTask = async (id) => {
